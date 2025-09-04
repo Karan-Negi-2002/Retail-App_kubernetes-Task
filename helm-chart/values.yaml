@@ -1,0 +1,40 @@
+# Default values for retail-app
+namespace: karan
+
+# MongoDB configuration
+mongodb:
+  name: mongodb
+  image: mongo:latest
+  port: 27017
+  replicas: 1
+  database: myDatabase
+
+# User Profile Application configuration
+userprofile:
+  name: userprofile
+  image: saiteja2502/userprofileretail:latest
+  port: 3130
+  replicas: 2
+  
+# Service configuration
+service:
+  mongodb:
+    name: mongodb
+    port: 27017
+    targetPort: 27017
+  userprofile:
+    name: usernode-js-service
+    type: LoadBalancer
+    port: 3130
+    targetPort: 3130
+
+# Environment variables (will be moved to ConfigMap and Secret)
+config:
+  mongodbUri: "mongodb://mongodb:27017/myDatabase"
+  port: "3130"
+
+# Sensitive data (will be moved to Secret)
+secrets:
+  sessionSecret: "1234"
+  emailUser: "chagantyteja2502@gmail.com"
+  emailPass: "yxoq bjuk rdnt alzp"

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.userprofile.name }}-config
+  namespace: karan
+data:
+  MONGODB_URI: {{ .Values.config.mongodbUri | quote }}
+  PORT: {{ .Values.config.port | quote }}
+  MONGO_INITDB_DATABASE: {{ .Values.mongodb.database | quote }}

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.userprofile.name }}-deployment
+  namespace: karan
+spec:
+  replicas: {{ .Values.userprofile.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.userprofile.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.userprofile.name }}
+    spec:
+      containers:
+      - name: usernode-js
+        image: {{ .Values.userprofile.image }}
+        ports:
+        - containerPort: {{ .Values.userprofile.port }}
+        env:
+        - name: MONGODB_URI
+          valueFrom:
+            configMapKeyRef:
+              name: {{ .Values.userprofile.name }}-config
+              key: MONGODB_URI
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.userprofile.name }}-secret
+              key: SESSION_SECRET
+        - name: EMAIL_USER
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.userprofile.name }}-secret
+              key: EMAIL_USER
+        - name: EMAIL_PASS
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.userprofile.name }}-secret
+              key: EMAIL_PASS
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              name: {{ .Values.userprofile.name }}-config
+              key: PORT
